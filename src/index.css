@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* GYM WEBSITE DESIGN SYSTEM
+Dark theme with neon green accents, modern typography, fitness-focused
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Dark theme base colors */
+    --background: 220 13% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 220 13% 11%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 220 13% 11%;
+    --popover-foreground: 0 0% 95%;
+
+    /* Neon green primary system */
+    --primary: 145 100% 50%;
+    --primary-foreground: 220 13% 8%;
+
+    /* Secondary grays */
+    --secondary: 220 13% 15%;
+    --secondary-foreground: 0 0% 85%;
+
+    --muted: 220 13% 12%;
+    --muted-foreground: 0 0% 60%;
+
+    /* Accent neon green variants */
+    --accent: 145 100% 45%;
+    --accent-foreground: 220 13% 8%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 220 13% 20%;
+    --input: 220 13% 15%;
+    --ring: 145 100% 50%;
+
+    /* Custom gym design tokens */
+    --hero-gradient: linear-gradient(135deg, hsl(220 13% 8%) 0%, hsl(220 13% 12%) 100%);
+    --neon-glow: 0 0 20px hsl(145 100% 50% / 0.5);
+    --neon-glow-strong: 0 0 30px hsl(145 100% 50% / 0.8);
+    --card-gradient: linear-gradient(145deg, hsl(220 13% 11%) 0%, hsl(220 13% 9%) 100%);
+    --text-glow: 0 0 10px hsl(145 100% 50% / 0.3);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /* Light mode fallback - keeping same dark theme for consistency */
+  .light {
+    --background: 220 13% 8%;
+    --foreground: 0 0% 95%;
+    --card: 220 13% 11%;
+    --card-foreground: 0 0% 95%;
+    --popover: 220 13% 11%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 145 100% 50%;
+    --primary-foreground: 220 13% 8%;
+    --secondary: 220 13% 15%;
+    --secondary-foreground: 0 0% 85%;
+    --muted: 220 13% 12%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 145 100% 45%;
+    --accent-foreground: 220 13% 8%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 95%;
+    --border: 220 13% 20%;
+    --input: 220 13% 15%;
+    --ring: 145 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-['Poppins'] antialiased;
+  }
+
+  /* Gym-specific utility classes */
+  .neon-glow {
+    box-shadow: var(--neon-glow);
+  }
+
+  .neon-glow-strong {
+    box-shadow: var(--neon-glow-strong);
+  }
+
+  .text-glow {
+    text-shadow: var(--text-glow);
+  }
+
+  .hero-gradient {
+    background: var(--hero-gradient);
+  }
+
+  .card-gradient {
+    background: var(--card-gradient);
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  .transition-bounce {
+    transition: var(--transition-bounce);
+  }
+
+  /* Scrollbar styling for dark theme */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary));
+  }
+}
